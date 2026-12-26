@@ -13,7 +13,7 @@
     return String(str || "")
       .replace(/[đĐ]/g, "d")
       .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9 ]/g, " ")
       .replace(/\s+/g, " ")
@@ -37,20 +37,96 @@
     box.appendChild(img);
   }
 
-  /* ---------------- Fill text from config ---------------- */
-  setText("#landingKicker", C.landingKicker);
-  setText("#landingTitle", C.landingTitle || "The Marriage Guide");
-  setText("#landingSubtitle", C.landingSubtitle);
-  setText("#openText", C.openButtonText || "Open");
+  /* ---------------- Language (EN / VI) ---------------- */
+  var LANGS = ["en", "vi"];
+  var lang = (function () {
+    var saved = null;
+    try { saved = window.localStorage.getItem("weddingLang"); } catch (e) {}
+    if (LANGS.indexOf(saved) !== -1) return saved;
+    return LANGS.indexOf(C.defaultLanguage) !== -1 ? C.defaultLanguage : "en";
+  })();
 
-  setText("#namesTitle", C.namesTitle || "Enter your name");
-  setText("#labelGroom", C.groomLabel || "Groom");
-  setText("#labelBride", C.brideLabel || "Bride");
-  setText("#btnNames", C.namesButtonText || "Continue");
-  setText("#incorrectTitle", C.incorrectTitle || "Incorrect");
-  setText("#incorrectMessage", C.incorrectMessage || "Incorrect, please try again!");
-  setText("#helpMessage", C.helpMessage);
-  document.querySelectorAll("[data-close]").forEach(function (b) { b.textContent = fill(C.tryAgainText || "Try again"); });
+  // Text for the current language, falling back to English, then to old flat config keys
+  function t(key, fallback) {
+    var T = C.text || {};
+    var v = (T[lang] && T[lang][key] != null) ? T[lang][key]
+          : (T.en && T.en[key] != null) ? T.en[key]
+          : (C[key] != null ? C[key] : fallback);
+    return fill(v);
+  }
+  function setT(sel, key, fallback) {
+    var el = $(sel);
+    if (el) el.textContent = t(key, fallback);
+  }
+
+  // Gallery (built once; captions follow the language)
+  (C.galleryPhotos || []).forEach(function (src) {
+    var fig = document.createElement("figure");
+    fig.className = "moment reveal";
+    var img = document.createElement("img");
+    img.src = src;
+    img.loading = "lazy";
+    fig.appendChild(img);
+    fig.appendChild(document.createElement("figcaption"));
+    $("#gallery").appendChild(fig);
+  });
+
+  function applyTexts() {
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle", "The Marriage Guide 💍");
+
+    setT("#landingKicker", "landingKicker");
+    setT("#landingTitle", "landingTitle", "The Marriage Guide");
+    setT("#landingSubtitle", "landingSubtitle");
+    setT("#openText", "openButtonText", "Open");
+
+    setT("#namesTitle", "namesTitle", "Enter your name");
+    setT("#labelGroom", "groomLabel", "Groom");
+    setT("#labelBride", "brideLabel", "Bride");
+    setT("#btnNames", "namesButtonText", "Continue");
+    setT("#incorrectTitle", "incorrectTitle", "Incorrect");
+    setT("#incorrectMessage", "incorrectMessage", "Incorrect, please try again!");
+    setT("#helpMessage", "helpMessage");
+    document.querySelectorAll("[data-close]").forEach(function (b) { b.textContent = t("tryAgainText", "Try again"); });
+
+    setT("#surpriseSign", "surpriseSign", "Surprise?");
+    setT("#warningText", "warningText", "Warning");
+    setT("#noGuideTitle", "noGuideTitle");
+    setT("#noGuideMessage", "noGuideMessage");
+    setT("#noGuideDedication", "noGuideDedication");
+
+    setT("#letterKicker", "letterKicker");
+    setT("#letterGreeting", "letterGreeting");
+    setT("#letterHeadline", "letterHeadline");
+    setT("#letterBody", "letterBody");
+    setT("#letterSignoff", "letterSignoff");
+    setText("#letterFrom", C.fromName);
+
+    setT("#endingText", "endingText");
+    setT("#btnRestart", "restartButtonText", "Back to start");
+
+    var label = t("galleryLabel", "Our favorite moments");
+    document.querySelectorAll("#gallery .moment").forEach(function (fig, i) {
+      fig.querySelector("img").alt = label + " " + (i + 1);
+      fig.querySelector("figcaption").textContent = String(i + 1).padStart(2, "0") + " / " + label;
+    });
+
+    document.querySelectorAll("#langSwitch [data-lang]").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll("#langSwitch [data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      try { window.localStorage.setItem("weddingLang", lang); } catch (e) {}
+      applyTexts();
+    });
+  });
+
+  // Things that don't depend on the language
   var phone = $("#helpPhone");
   if (C.helpPhone) {
     phone.textContent = C.helpPhone;
@@ -58,39 +134,10 @@
   } else {
     phone.hidden = true;
   }
-  swapForGif("#incorrectGifBox", C.incorrectGif, "Incorrect");
-  swapForGif("#helpGifBox", C.helpGif, "Call for help");
+  swapForGif("#incorrectGifBox", C.incorrectGif, "");
+  swapForGif("#helpGifBox", C.helpGif, "");
 
-  setText("#surpriseSign", C.surpriseSign || "Surprise?");
-  setText("#warningText", C.warningText || "Warning");
-  setText("#noGuideTitle", C.noGuideTitle);
-  setText("#noGuideMessage", C.noGuideMessage);
-  setText("#noGuideDedication", C.noGuideDedication);
-
-  setText("#letterKicker", C.letterKicker);
-  setText("#letterGreeting", C.letterGreeting);
-  setText("#letterHeadline", C.letterHeadline);
-  setText("#letterBody", C.letterBody);
-  setText("#letterSignoff", C.letterSignoff);
-  setText("#letterFrom", C.fromName);
-
-  setText("#endingText", C.endingText);
-  setText("#btnRestart", C.restartButtonText || "Back to start");
-
-  // Gallery
-  (C.galleryPhotos || []).forEach(function (src, i) {
-    var fig = document.createElement("figure");
-    fig.className = "moment reveal";
-    var img = document.createElement("img");
-    img.src = src;
-    img.alt = fill(C.galleryLabel || "Photo") + " " + (i + 1);
-    img.loading = "lazy";
-    var cap = document.createElement("figcaption");
-    cap.textContent = String(i + 1).padStart(2, "0") + " / " + fill(C.galleryLabel || "Our favorite moments");
-    fig.appendChild(img);
-    fig.appendChild(cap);
-    $("#gallery").appendChild(fig);
-  });
+  applyTexts();
 
   /* ---------------- Twinkling star background ---------------- */
   (function stars() {

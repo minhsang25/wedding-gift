@@ -785,6 +785,36 @@ main { position: relative; z-index: 1; }
 .music-toggle[hidden] { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ---------------- Language switch (EN / VI) ---------------- */
+.lang-switch {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 96; /* above the wrong-name pop-ups */
+  display: flex;
+  padding: 3px;
+  border: 1px solid rgba(201,169,110,.55);
+  border-radius: 999px;
+  background: rgba(7, 6, 8, .7);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+}
+.lang-switch button {
+  border: 0;
+  background: none;
+  min-width: 40px;
+  padding: .38rem .7rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--cream-dim);
+  transition: background .2s, color .2s;
+}
+.lang-switch button.is-on { background: var(--gold); color: var(--black); }
+.lang-switch button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
 /* ---------------- Reduced motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
