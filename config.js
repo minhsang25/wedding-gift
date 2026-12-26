@@ -109,6 +109,15 @@ window.WEDDING_CONFIG = {
 
       // 5. Gallery + 6. The end
       galleryLabel: "Our favorite moments",
+      // one wish per photo in galleryPhotos, same order
+      galleryCaptions: [
+        "Wishing you a lifetime of happiness",
+        "May you always hold hands like this",
+        "The most beautiful bride — my sister",
+        "Bro, take good care of my sister!",
+        "May your home always be full of laughter",
+        "Go see the world together"
+      ],
       endingText: "And they lived happily ever after.",
       restartButtonText: "Watch again from the start"
     },
@@ -151,6 +160,15 @@ window.WEDDING_CONFIG = {
 
       // 5. Ảnh + 6. Kết
       galleryLabel: "Những khoảnh khắc yêu thích",
+      // mỗi ảnh một câu chúc, cùng thứ tự với galleryPhotos
+      galleryCaptions: [
+        "Chúc anh chị trăm năm hạnh phúc",
+        "Mong anh chị luôn nắm tay nhau như thế này",
+        "Chị gái em là cô dâu xinh nhất",
+        "Anh rể nhớ chăm chị em thật tốt nha",
+        "Chúc nhà mình lúc nào cũng đầy tiếng cười",
+        "Chúc anh chị đi thật nhiều nơi cùng nhau"
+      ],
       endingText: "Và họ sống hạnh phúc mãi mãi về sau.",
       restartButtonText: "Xem lại từ đầu"
     }

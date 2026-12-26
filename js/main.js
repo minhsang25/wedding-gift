@@ -60,6 +60,11 @@
           : (C[key] != null ? C[key] : fallback);
     return fill(v);
   }
+  function tList(key) {
+    var T = C.text || {};
+    var v = (T[lang] && T[lang][key]) || (T.en && T.en[key]) || [];
+    return v.map(fill);
+  }
   function setT(sel, key, fallback) {
     var el = $(sel);
     if (el) el.textContent = t(key, fallback);
@@ -112,9 +117,11 @@
     setT("#btnRestart", "restartButtonText", "Back to start");
 
     var label = t("galleryLabel", "Our favorite moments");
+    var captions = tList("galleryCaptions");
     document.querySelectorAll("#gallery .moment").forEach(function (fig, i) {
-      fig.querySelector("img").alt = label + " " + (i + 1);
-      fig.querySelector("figcaption").textContent = String(i + 1).padStart(2, "0") + " / " + label;
+      var text = captions[i] || label;
+      fig.querySelector("img").alt = text;
+      fig.querySelector("figcaption").textContent = text;
     });
 
     document.querySelectorAll("#langSwitch [data-lang]").forEach(function (b) {

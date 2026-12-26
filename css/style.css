@@ -713,15 +713,17 @@ main { position: relative; z-index: 1; }
 .moment:hover img { transform: scale(1.03); }
 .moment figcaption {
   position: absolute;
-  left: 1.2rem; bottom: 1.2rem;
-  padding: .7rem 1rem;
-  background: var(--cream);
+  left: 1rem; bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: .55rem .95rem .6rem;
+  background: rgba(239, 230, 212, .94);
   color: #1d1712;
-  font-family: var(--font-sans);
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
+  line-height: 1.3;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
 }
 @media (min-width: 760px) {
   .gallery { width: min(100%, 1100px); grid-template-columns: 1fr 1fr; column-gap: 2.6rem; row-gap: 2.6rem; }
