@@ -54,6 +54,11 @@
           : (C[key] != null ? C[key] : fallback);
     return fill(v);
   }
+  function tList(key) {
+    var T = C.text || {};
+    var v = (T[lang] && T[lang][key]) || (T.en && T.en[key]) || [];
+    return v.map(fill);
+  }
   function setT(sel, key, fallback) {
     var el = $(sel);
     if (el) el.textContent = t(key, fallback);
@@ -88,6 +93,12 @@
     setT("#incorrectMessage", "incorrectMessage", "Incorrect, please try again!");
     setT("#helpMessage", "helpMessage");
     document.querySelectorAll("[data-close]").forEach(function (b) { b.textContent = t("tryAgainText", "Try again"); });
+
+    setT("#manualKicker", "manualKicker", "Now loading");
+    setT("#manualTitle", "manualTitle", "Marriage · User Manual v1.0");
+    setT("#errorTitle", "errorTitle", "User manual not found");
+    setT("#errorMsg", "errorMsg");
+    setT("#giftHint", "giftHint", "Tap to open");
 
     setT("#surpriseSign", "surpriseSign", "Surprise?");
     setT("#warningText", "warningText", "Warning");
@@ -258,11 +269,13 @@
   function onEnter(id) {
     if (id === "screen-tv") tvStart();
     if (id === "screen-names") setTimeout(function () { $("#inputGroom").focus({ preventScroll: true }); }, 50);
+    if (id === "screen-reveal") runReveal();
     if (id === "screen-gift") confetti(5000);
     observeReveals(document.getElementById(id));
   }
   function onLeave(id) {
     if (id === "screen-tv") tvStop();
+    if (id === "screen-reveal") stopReveal();
   }
 
   /* ---------------- 1. Vintage TV ---------------- */
@@ -372,7 +385,7 @@
     if (okB && okG) {
       wrongCount = 0;
       if (document.activeElement) document.activeElement.blur();
-      showScreen("screen-gift");
+      showScreen("screen-reveal");
       return;
     }
     wrongCount++;
@@ -382,6 +395,70 @@
     setTimeout(function () {
       openModal(wrongCount >= helpAfter ? modalHelp : modalWrong);
     }, reduceMotion ? 0 : 450);
+  });
+
+  /* ---------------- 3. The reveal: manual loads → 404 → gift box ---------------- */
+  var revealTimers = [], revealRaf = null, boxOpened = false;
+  var manualCard = $("#manualCard"), manualError = $("#manualError"), giftBox = $("#giftBox");
+
+  function later(fn, ms) { revealTimers.push(setTimeout(fn, ms)); }
+  function stopReveal() {
+    revealTimers.forEach(clearTimeout); revealTimers = [];
+    cancelAnimationFrame(revealRaf);
+  }
+
+  function runReveal() {
+    stopReveal();
+    boxOpened = false;
+    manualCard.hidden = false;
+    manualCard.classList.remove("is-stuck", "is-glitch");
+    manualError.hidden = true;
+    manualError.classList.remove("is-up");
+    giftBox.hidden = true;
+    giftBox.classList.remove("is-shaking", "is-open");
+    $("#manualFill").style.width = "0%";
+    $("#manualPct").textContent = "0%";
+
+    var LOAD_MS = reduceMotion ? 600 : 4600, start = performance.now(), lastStep = -1;
+    function tick(now) {
+      var k = Math.min(1, (now - start) / LOAD_MS);
+      var pct = Math.floor(99 * (1 - Math.pow(1 - k, 2.2)));   // fast first, then slow
+      $("#manualFill").style.width = pct + "%";
+      $("#manualPct").textContent = pct + "%";
+      var steps = tList("manualSteps");
+      var step = Math.min(steps.length - 1, Math.floor(k * steps.length));
+      if (step !== lastStep && steps.length) { lastStep = step; $("#manualStatus").textContent = steps[step]; }
+      if (k < 1) { revealRaf = requestAnimationFrame(tick); return; }
+
+      // stuck at 99% … then it breaks
+      manualCard.classList.add("is-stuck");
+      later(function () { manualCard.classList.add("is-glitch"); }, 1300);
+      later(function () {
+        manualCard.hidden = true;
+        manualError.hidden = false;
+      }, 2000);
+      later(function () {
+        manualError.classList.add("is-up");
+        giftBox.hidden = false;
+        giftBox.focus({ preventScroll: true });
+      }, 4600);
+    }
+    revealRaf = requestAnimationFrame(tick);
+  }
+
+  giftBox.addEventListener("click", function () {
+    if (boxOpened) return;
+    boxOpened = true;
+    giftBox.classList.add("is-shaking");
+    later(function () {
+      giftBox.classList.remove("is-shaking");
+      giftBox.classList.add("is-open");
+      var r = giftBox.querySelector(".giftbox__box").getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 3, window.innerWidth < 600 ? 160 : 240);
+      var f = $("#flash");
+      f.classList.remove("is-on"); void f.offsetWidth; f.classList.add("is-on");
+    }, reduceMotion ? 0 : 750);
+    later(function () { showScreen("screen-gift"); }, reduceMotion ? 300 : 2100);
   });
 
   /* ---------------- 3. The gift ---------------- */
@@ -415,60 +492,102 @@
     });
   }
 
-  /* ---------------- Confetti (hearts, petals, gold) ---------------- */
-  function confetti(duration) {
-    if (reduceMotion) return;
-    var cv = $("#confetti"), ctx = cv.getContext("2d");
+  /* ---------------- Confetti & bursts (one shared particle loop) ---------------- */
+  var fx = { parts: [], running: false, W: 0, H: 0 };
+  var fxCanvas = $("#confetti"), fxCtx = fxCanvas.getContext("2d");
+  var FX_COLORS = ["#e05a46", "#e6cf9f", "#c9a96e", "#efe6d4", "#f2a79a", "#ffffff"];
+
+  function fxPrepare() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = window.innerWidth, H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    var colors = ["#e05a46", "#e6cf9f", "#c9a96e", "#efe6d4", "#f2a79a", "#ffffff"];
-    var count = W < 600 ? 90 : 160;
-    var parts = [];
-    for (var i = 0; i < count; i++) {
-      parts.push({
-        x: Math.random() * W,
-        y: -20 - Math.random() * H * 0.8,
-        s: 5 + Math.random() * 7,
-        vx: -0.8 + Math.random() * 1.6,
-        vy: 1.6 + Math.random() * 2.6,
-        rot: Math.random() * Math.PI * 2,
-        vr: -0.08 + Math.random() * 0.16,
-        c: colors[(Math.random() * colors.length) | 0],
-        heart: Math.random() < 0.35
-      });
+    if (W !== fx.W || H !== fx.H) {
+      fx.W = W; fx.H = H;
+      fxCanvas.width = W * dpr; fxCanvas.height = H * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+  }
+  function fxParticle(o) {
+    return Object.assign({
+      s: 5 + Math.random() * 7,
+      rot: Math.random() * Math.PI * 2,
+      vr: -0.1 + Math.random() * 0.2,
+      c: FX_COLORS[(Math.random() * FX_COLORS.length) | 0],
+      heart: Math.random() < 0.35,
+      seed: Math.random() * 1000
+    }, o);
+  }
+  function fxRun() {
+    if (fx.running) return;
+    fx.running = true;
+    var last = performance.now();
     function heart(s) {
-      ctx.beginPath();
-      ctx.moveTo(0, s * 0.3);
-      ctx.bezierCurveTo(-s, -s * 0.4, -s * 0.5, -s * 1.1, 0, -s * 0.5);
-      ctx.bezierCurveTo(s * 0.5, -s * 1.1, s, -s * 0.4, 0, s * 0.3);
-      ctx.fill();
+      fxCtx.beginPath();
+      fxCtx.moveTo(0, s * 0.3);
+      fxCtx.bezierCurveTo(-s, -s * 0.4, -s * 0.5, -s * 1.1, 0, -s * 0.5);
+      fxCtx.bezierCurveTo(s * 0.5, -s * 1.1, s, -s * 0.4, 0, s * 0.3);
+      fxCtx.fill();
     }
-    var start = performance.now();
-    function frame(t) {
-      var el = t - start;
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalAlpha = el > duration - 1000 ? Math.max(0, (duration - el) / 1000) : 1;
-      parts.forEach(function (p) {
-        p.x += p.vx + Math.sin((t + p.y * 10) / 600) * 0.7;
-        p.y += p.vy;
-        p.rot += p.vr;
-        if (p.y > H + 20 && el < duration - 1500) { p.y = -20; p.x = Math.random() * W; }
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.c;
+    function frame(now) {
+      var dt = Math.min(48, now - last); last = now;
+      var f = dt / 16.67;
+      fxCtx.clearRect(0, 0, fx.W, fx.H);
+      fx.parts = fx.parts.filter(function (p) { return p.life > 0 && p.y < fx.H + 40; });
+      fx.parts.forEach(function (p) {
+        p.vy += p.g * f;
+        p.vx *= Math.pow(p.drag, f); p.vy *= Math.pow(p.drag, f);
+        p.x += (p.vx + (p.sway ? Math.sin((now + p.seed * 10) / 600) * 0.7 : 0)) * f;
+        p.y += p.vy * f;
+        p.rot += p.vr * f;
+        p.life -= dt;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life / 900));
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.c;
         if (p.heart) heart(p.s);
-        else { ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.45, p.s * 0.8, 0, 0, Math.PI * 2); ctx.fill(); }
-        ctx.restore();
+        else { fxCtx.beginPath(); fxCtx.ellipse(0, 0, p.s * 0.45, p.s * 0.8, 0, 0, Math.PI * 2); fxCtx.fill(); }
+        fxCtx.restore();
       });
-      if (el < duration) requestAnimationFrame(frame);
-      else ctx.clearRect(0, 0, W, H);
+      if (fx.parts.length) requestAnimationFrame(frame);
+      else { fx.running = false; fxCtx.clearRect(0, 0, fx.W, fx.H); }
     }
     requestAnimationFrame(frame);
+  }
+
+  // gentle rain from the top
+  function confetti(duration) {
+    if (reduceMotion) return;
+    fxPrepare();
+    var n = fx.W < 600 ? 110 : 190;
+    for (var i = 0; i < n; i++) {
+      fx.parts.push(fxParticle({
+        x: Math.random() * fx.W,
+        y: -20 - Math.random() * fx.H * 1.4,
+        vx: -0.8 + Math.random() * 1.6,
+        vy: 1.8 + Math.random() * 2.6,
+        g: 0, drag: 1, sway: true,
+        life: duration + Math.random() * 1500
+      }));
+    }
+    fxRun();
+  }
+
+  // explosion from one point (the gift box)
+  function burst(x, y, n) {
+    if (reduceMotion) return;
+    fxPrepare();
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 11;
+      fx.parts.push(fxParticle({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 5,
+        g: 0.2, drag: 0.985, sway: false,
+        s: 5 + Math.random() * 9,
+        life: 2400 + Math.random() * 1600
+      }));
+    }
+    fxRun();
   }
 
   /* ---------------- Optional music ---------------- */

@@ -759,6 +759,211 @@ main { position: relative; z-index: 1; }
 }
 .reveal.is-visible { opacity: 1; translate: 0 0; }
 
+/* ==========================================================
+   3. THE REVEAL — manual loading → 404 → gift box
+   ========================================================== */
+.screen--reveal {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.2rem;
+  overflow: hidden;
+}
+.screen--reveal > * { grid-area: 1 / 1; } /* stack the three phases */
+
+/* "User manual" booklet that loads */
+.manual {
+  position: relative;
+  width: min(100%, 360px);
+  padding: 2.4rem 1.8rem 2rem;
+  background: linear-gradient(180deg, #f6efdf, #e9dcc0);
+  color: #231a12;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: inset 10px 0 0 #c9a96e, inset 12px 0 0 rgba(0,0,0,.15), 0 30px 60px rgba(0,0,0,.6);
+  text-align: center;
+  animation: pop .45s var(--ease);
+}
+.manual__vol {
+  position: absolute;
+  top: .9rem; right: 1rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: #8a6a3c;
+}
+.manual__kicker { color: #8a6a3c; }
+.manual__kicker::after { content: "…"; animation: blink 1s steps(1) infinite; }
+.manual__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 6.5vw, 2rem);
+  line-height: 1.15;
+  margin: .6rem 0 1.6rem;
+}
+.manual__bar {
+  height: 14px;
+  border: 1.5px solid #231a12;
+  border-radius: 999px;
+  padding: 2px;
+}
+.manual__bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: repeating-linear-gradient(45deg, var(--rose) 0 8px, #d9735e 8px 16px);
+}
+.manual__pct {
+  margin: .5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.manual__status {
+  min-height: 3.2em;
+  margin: .6rem 0 0;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #5b4634;
+}
+.manual.is-stuck .manual__pct { color: var(--rose); animation: blink .45s steps(1) infinite; }
+.manual.is-glitch { animation: glitch .5s steps(2) infinite; }
+@keyframes glitch {
+  0%   { transform: translate(0); filter: none; }
+  20%  { transform: translate(-6px, 2px) skewX(-6deg); filter: hue-rotate(90deg) saturate(3); }
+  40%  { transform: translate(5px, -3px); clip-path: inset(10% 0 40% 0); }
+  60%  { transform: translate(-3px, 1px) skewX(4deg); clip-path: inset(50% 0 5% 0); }
+  80%  { transform: translate(4px, 0); filter: invert(1); clip-path: none; }
+  100% { transform: translate(0); filter: none; }
+}
+
+/* 404 */
+.error404 { text-align: center; max-width: 30rem; animation: shake .5s; }
+.error404[hidden], .manual[hidden], .giftbox[hidden] { display: none; }
+.error404__code {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(6rem, 34vw, 10rem);
+  line-height: .9;
+  color: var(--rose-2);
+  text-shadow: 3px 0 #31e1f7, -3px 0 #ff2bd6;
+  animation: rgbSplit 1.2s steps(2) infinite;
+}
+@keyframes rgbSplit {
+  50% { text-shadow: -4px 1px #31e1f7, 4px -1px #ff2bd6; transform: translateX(1px); }
+}
+.error404__title {
+  margin: .4rem 0 .8rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--rose-2);
+}
+.error404__msg {
+  margin: 0;
+  white-space: pre-line;
+  font-style: italic;
+  font-size: clamp(1.2rem, 4.6vw, 1.5rem);
+  color: var(--cream);
+}
+.error404.is-up { animation: none; transform: translateY(-24vh) scale(.8); transition: transform .8s var(--ease); }
+
+/* Gift box */
+.giftbox {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  -webkit-tap-highlight-color: transparent;
+  margin-top: 16vh;
+  animation: dropIn .9s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+@keyframes dropIn { from { transform: translateY(-80vh) rotate(-12deg); opacity: 0; } }
+.giftbox__box {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  animation: wiggle 2.2s ease-in-out 1s infinite;
+}
+@keyframes wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-8deg); }
+  80% { transform: rotate(7deg); }
+  85% { transform: rotate(-5deg); }
+  90% { transform: rotate(3deg); }
+}
+.giftbox__base {
+  position: absolute;
+  left: 8px; right: 8px; bottom: 0;
+  height: 106px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 43%, var(--gold-2) 43% 57%, transparent 57%),
+    linear-gradient(180deg, #d0604a, #9e3a2b);
+  box-shadow: inset 0 10px 14px rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.5);
+}
+.giftbox__lid {
+  position: absolute;
+  left: 0; right: 0; top: 18px;
+  height: 34px;
+  z-index: 2;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, transparent 42%, var(--gold-2) 42% 58%, transparent 58%),
+    linear-gradient(180deg, #e0705a, #b8483a);
+  box-shadow: 0 6px 10px rgba(0,0,0,.3);
+  transition: transform .8s cubic-bezier(.2, .8, .3, 1), opacity .8s;
+}
+.giftbox__bow {
+  position: absolute;
+  left: 50%; top: -22px;
+}
+.giftbox__bow::before, .giftbox__bow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 34px; height: 24px;
+  border: 6px solid var(--gold-2);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.giftbox__bow::before { right: 0; transform: rotate(-24deg); }
+.giftbox__bow::after  { left: 0;  transform: rotate(24deg); }
+.giftbox__hint {
+  font-family: var(--font-sans);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.giftbox.is-shaking .giftbox__box { animation: shakeHard .08s linear infinite; }
+@keyframes shakeHard {
+  0% { transform: translate(-3px, 1px) rotate(-3deg); }
+  50% { transform: translate(3px, -1px) rotate(3deg); }
+  100% { transform: translate(-3px, 1px) rotate(-3deg); }
+}
+.giftbox.is-open .giftbox__box { animation: none; }
+.giftbox.is-open .giftbox__lid { transform: translate(40px, -60vh) rotate(160deg); opacity: 0; }
+.giftbox.is-open .giftbox__hint { opacity: 0; }
+
+/* white flash when the box opens */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: #fff8ec;
+  opacity: 0;
+  pointer-events: none;
+}
+.flash.is-on { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; } }
+
 /* ---------------- Confetti & music ---------------- */
 .confetti {
   position: fixed;
