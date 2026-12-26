@@ -2,7 +2,7 @@
 
 A small static website (plain HTML + CSS + JavaScript, no build step) for my sister's wedding.
 
-**Flow:** "The Marriage Guide" TV slideshow → enter both names (wrong → "Incorrect" + me crossing my arms; after 5 wrong tries → "call Mr. Otis for help") → "Surprise?" + blinking "Warning ↓" → "There's no guide!" → the final chapter letter → our favorite moments → "And they lived happily ever after" → back to the start.
+**Flow:** "Marriage: A User Manual" TV slideshow → enter both names (wrong → "Incorrect" + me crossing my arms; after 5 wrong tries → "call Mr. Otis for help") → "Surprise?" + blinking "Warning ↓" → "There's no user manual!" → the final chapter letter → our favorite moments → "And they lived happily ever after" → back to the start.
 
 ## 1. Personalize it
 

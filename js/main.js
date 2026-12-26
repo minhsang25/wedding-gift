@@ -1,4 +1,4 @@
-/* The Marriage Guide — behaviour.
+/* Marriage: A User Manual — behaviour.
    All text/photos come from config.js; you shouldn't need to edit this file. */
 (function () {
   "use strict";
@@ -73,10 +73,10 @@
 
   function applyTexts() {
     document.documentElement.lang = lang;
-    document.title = t("pageTitle", "The Marriage Guide 💍");
+    document.title = t("pageTitle", "Marriage: A User Manual 💍");
 
     setT("#landingKicker", "landingKicker");
-    setT("#landingTitle", "landingTitle", "The Marriage Guide");
+    setT("#landingTitle", "landingTitle", "Marriage: A User Manual");
     setT("#landingSubtitle", "landingSubtitle");
     setT("#openText", "openButtonText", "Open");
 

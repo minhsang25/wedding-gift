@@ -72,11 +72,11 @@ window.WEDDING_CONFIG = {
   text: {
 
     en: {
-      pageTitle: "The Marriage Guide 💍",
+      pageTitle: "Marriage: A User Manual 💍",
 
       // 1. Landing (TV)
       landingKicker: "A little surprise from {from}",
-      landingTitle: "The Marriage Guide",
+      landingTitle: "Marriage: A User Manual",
       landingSubtitle: "for {bride} & {groom}",
       openButtonText: "Open",
 
@@ -93,7 +93,7 @@ window.WEDDING_CONFIG = {
       // 3. Surprise
       surpriseSign: "Surprise?",
       warningText: "Warning",
-      noGuideTitle: "There's no guide!",
+      noGuideTitle: "There's no user manual!",
       noGuideMessage: "Just a surprise gift for you!",
       noGuideDedication: "My dearest sister!\nand my brother-in-law =))",
 
@@ -113,11 +113,11 @@ window.WEDDING_CONFIG = {
     },
 
     vi: {
-      pageTitle: "Cẩm nang hôn nhân 💍",
+      pageTitle: "Hướng dẫn sử dụng hôn nhân 💍",
 
       // 1. Trang đầu (TV)
       landingKicker: "Một bất ngờ nhỏ từ {from}",
-      landingTitle: "Cẩm nang hôn nhân",
+      landingTitle: "Hướng dẫn sử dụng hôn nhân",
       landingSubtitle: "dành cho {bride} & {groom}",
       openButtonText: "Mở",
 
@@ -134,7 +134,7 @@ window.WEDDING_CONFIG = {
       // 3. Bất ngờ
       surpriseSign: "Bất ngờ chưa?",
       warningText: "Cảnh báo",
-      noGuideTitle: "Làm gì có cẩm nang nào!",
+      noGuideTitle: "Làm gì có hướng dẫn sử dụng nào!",
       noGuideMessage: "Chỉ là một món quà bất ngờ dành cho anh chị thôi!",
       noGuideDedication: "Gửi chị gái yêu quý nhất của em!\nvà anh rể của em =))",
 
