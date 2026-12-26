@@ -72,11 +72,11 @@ window.WEDDING_CONFIG = {
   text: {
 
     en: {
-      pageTitle: "Marriage: A User Manual 💍",
+      pageTitle: "The Marriage Guide 💍",
 
       // 1. Landing (TV)
       landingKicker: "A little surprise from {from}",
-      landingTitle: "Marriage: A User Manual",
+      landingTitle: "The Marriage Guide",
       landingSubtitle: "for {bride} & {groom}",
       openButtonText: "Open",
 
@@ -90,24 +90,10 @@ window.WEDDING_CONFIG = {
       tryAgainText: "Try again",
       helpMessage: "Please call Mr. {from} (a little handsome boy) for help!",
 
-      // 3. The reveal (after the right names)
-      manualKicker: "Now loading",
-      manualTitle: "Marriage · User Manual v1.0",
-      manualSteps: [
-        "Chapter 1: How to argue politely…",
-        "Chapter 2: Who does the dishes tonight?",
-        "Chapter 3: Custody of the TV remote…",
-        "Chapter 4: Saying sorry first (advanced level)…",
-        "Chapter 5: Happily ever after…"
-      ],
-      errorTitle: "User manual not found",
-      errorMsg: "Turns out marriage doesn't come with a user manual…\nbut it does come with this:",
-      giftHint: "Tap to open",
-
-      // 4. Surprise
+      // 3. Surprise
       surpriseSign: "Surprise?",
       warningText: "Warning",
-      noGuideTitle: "There's no user manual!",
+      noGuideTitle: "There's no guide!",
       noGuideMessage: "Just a surprise gift for you!",
       noGuideDedication: "My dearest sister!\nand my brother-in-law =))",
 
@@ -127,11 +113,11 @@ window.WEDDING_CONFIG = {
     },
 
     vi: {
-      pageTitle: "Hướng dẫn sử dụng hôn nhân 💍",
+      pageTitle: "Cẩm nang hôn nhân 💍",
 
       // 1. Trang đầu (TV)
       landingKicker: "Một bất ngờ nhỏ từ {from}",
-      landingTitle: "Hướng dẫn sử dụng hôn nhân",
+      landingTitle: "Cẩm nang hôn nhân",
       landingSubtitle: "dành cho {bride} & {groom}",
       openButtonText: "Mở",
 
@@ -145,24 +131,10 @@ window.WEDDING_CONFIG = {
       tryAgainText: "Thử lại",
       helpMessage: "Gọi ngay cho Mr. {from} (một cậu bé hơi đẹp trai) để được trợ giúp!",
 
-      // 3. Màn bất ngờ (sau khi nhập đúng tên)
-      manualKicker: "Đang tải",
-      manualTitle: "Hôn nhân · Hướng dẫn sử dụng v1.0",
-      manualSteps: [
-        "Chương 1: Cách cãi nhau văn minh…",
-        "Chương 2: Tối nay ai rửa bát?",
-        "Chương 3: Quyền giữ remote TV…",
-        "Chương 4: Xin lỗi trước (trình độ nâng cao)…",
-        "Chương 5: Hạnh phúc mãi mãi về sau…"
-      ],
-      errorTitle: "Không tìm thấy hướng dẫn sử dụng",
-      errorMsg: "Hoá ra hôn nhân chẳng có hướng dẫn sử dụng nào…\nnhưng có cái này:",
-      giftHint: "Chạm để mở",
-
-      // 4. Bất ngờ
+      // 3. Bất ngờ
       surpriseSign: "Bất ngờ chưa?",
       warningText: "Cảnh báo",
-      noGuideTitle: "Làm gì có hướng dẫn sử dụng nào!",
+      noGuideTitle: "Làm gì có cẩm nang nào!",
       noGuideMessage: "Chỉ là một món quà bất ngờ dành cho anh chị thôi!",
       noGuideDedication: "Gửi chị gái yêu quý nhất của em!\nvà anh rể của em =))",
 
