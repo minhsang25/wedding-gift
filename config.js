@@ -78,11 +78,11 @@ window.WEDDING_CONFIG = {
 
     en: {
       fromName: "Otis",          // your name in English
-      pageTitle: "Marriage: A User Manual 💍",
+      pageTitle: "User Manual 💍",
 
       // 1. Landing (TV)
       landingKicker: "A little surprise from {from}",
-      landingTitle: "Marriage: A User Manual",
+      landingTitle: "User Manual",
       landingSubtitle: "for {bride} & {groom}",
       openButtonText: "Open",
 
@@ -129,11 +129,11 @@ window.WEDDING_CONFIG = {
 
     vi: {
       fromName: "Sang",          // tên của bạn bằng tiếng Việt
-      pageTitle: "Hướng dẫn sử dụng hôn nhân 💍",
+      pageTitle: "Hướng dẫn sử dụng 💍",
 
       // 1. Trang đầu (TV)
       landingKicker: "Một bất ngờ nhỏ từ {from}",
-      landingTitle: "Hướng dẫn sử dụng hôn nhân",
+      landingTitle: "Hướng dẫn sử dụng",
       landingSubtitle: "dành cho {bride} & {groom}",
       openButtonText: "Mở",
 
