@@ -23,7 +23,13 @@
     return String(text == null ? "" : text)
       .replace(/\{bride\}/g, C.brideName || "")
       .replace(/\{groom\}/g, C.groomName || "")
-      .replace(/\{from\}/g, C.fromName || "");
+      .replace(/\{from\}/g, fromName());
+  }
+  // Your name for the current language (text.<lang>.fromName), else the top-level fromName
+  function fromName() {
+    var T = C.text || {};
+    var l = (typeof lang === "string") ? lang : "en";
+    return (T[l] && T[l].fromName) || C.fromName || "";
   }
   function setText(sel, text) {
     var el = $(sel);
@@ -100,7 +106,7 @@
     setT("#letterHeadline", "letterHeadline");
     setT("#letterBody", "letterBody");
     setT("#letterSignoff", "letterSignoff");
-    setText("#letterFrom", C.fromName);
+    setText("#letterFrom", fromName());
 
     setT("#endingText", "endingText");
     setT("#btnRestart", "restartButtonText", "Back to start");

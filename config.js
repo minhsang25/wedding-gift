@@ -16,7 +16,7 @@ window.WEDDING_CONFIG = {
   /* ---------- NAMES ------------------------------------------------- */
   brideName: "Mai",            // how her name is DISPLAYED
   groomName: "Hà",             // how his name is DISPLAYED
-  fromName: "Otis",            // you
+  fromName: "Otis",            // you (fallback; each language can set its own below)
 
   // Answers accepted on the "Enter your name" page.
   // Matching ignores UPPER/lower case, Vietnamese accents and extra spaces,
@@ -72,6 +72,7 @@ window.WEDDING_CONFIG = {
   text: {
 
     en: {
+      fromName: "Otis",          // your name in English
       pageTitle: "Marriage: A User Manual 💍",
 
       // 1. Landing (TV)
@@ -113,6 +114,7 @@ window.WEDDING_CONFIG = {
     },
 
     vi: {
+      fromName: "Sang",          // tên của bạn bằng tiếng Việt
       pageTitle: "Hướng dẫn sử dụng hôn nhân 💍",
 
       // 1. Trang đầu (TV)
