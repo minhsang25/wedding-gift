@@ -59,7 +59,7 @@ window.WEDDING_CONFIG = {
   /* ---------- WRONG-NAME SCREENS ------------------------------------ */
   incorrectGif: "",            // e.g. "assets/gifs/me-crossing-arms.gif" ("" = built-in drawing)
   helpAfterTries: 5,           // after this many wrong tries → "call Mr. Otis"
-  helpPhone: "+84 000 000 000",  // shown as a tap-to-call link
+  helpPhone: "",                 // phone number as a tap-to-call link ("" = hidden)
   helpGif: "",                   // e.g. "assets/gifs/calling.gif" ("" = built-in drawing)
 
 

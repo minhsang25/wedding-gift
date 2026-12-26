@@ -524,6 +524,8 @@ main { position: relative; z-index: 1; }
   border-bottom: 1px dashed var(--gold);
 }
 
+#helpPhone[hidden] + .btn-solid { margin-top: 1rem; } /* no phone number → keep some air above the button */
+
 /* ==========================================================
    3. THE GIFT — long scroll
    ========================================================== */
