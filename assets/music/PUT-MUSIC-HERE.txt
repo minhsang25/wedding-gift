@@ -1,0 +1,2 @@
+Optional: put a background song here, e.g. song.mp3,
+then set music: "assets/music/song.mp3" in config.js.

@@ -1,0 +1,2 @@
+Optional: put your gifs here, e.g. me-crossing-arms.gif and calling.gif,
+then set incorrectGif / helpGif in config.js.
