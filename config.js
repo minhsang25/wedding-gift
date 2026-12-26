@@ -56,9 +56,9 @@ window.WEDDING_CONFIG = {
   ],
 
 
-  // Faces on the stick figures of the "Enter your name" page (square photos, face centred)
-  groomHead: "assets/photos/head-groom.jpg",
-  brideHead: "assets/photos/head-bride.jpg",
+  // Faces on the stick figures of the "Enter your name" page (cut-out PNG heads with a white outline)
+  groomHead: "assets/photos/head-groom.png",
+  brideHead: "assets/photos/head-bride.png",
 
 
   /* ---------- WRONG-NAME SCREENS ------------------------------------ */
