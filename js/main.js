@@ -140,6 +140,12 @@
   });
 
   // Things that don't depend on the language
+  [["#headGroom", C.groomHead], ["#headBride", C.brideHead]].forEach(function (h) {
+    var el = $(h[0]);
+    if (!el) return;
+    if (h[1]) el.setAttribute("href", h[1]);
+    else el.style.display = "none"; // "" → plain drawn head
+  });
   var phone = $("#helpPhone");
   if (C.helpPhone) {
     phone.textContent = C.helpPhone;

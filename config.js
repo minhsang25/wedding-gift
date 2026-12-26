@@ -56,6 +56,11 @@ window.WEDDING_CONFIG = {
   ],
 
 
+  // Faces on the stick figures of the "Enter your name" page (square photos, face centred)
+  groomHead: "assets/photos/head-groom.jpg",
+  brideHead: "assets/photos/head-bride.jpg",
+
+
   /* ---------- WRONG-NAME SCREENS ------------------------------------ */
   incorrectGif: "",            // e.g. "assets/gifs/me-crossing-arms.gif" ("" = built-in drawing)
   helpAfterTries: 5,           // after this many wrong tries → "call Mr. Otis"
